@@ -1,3 +1,6 @@
+#### [[Attributes]]:
+> The data within an object. This data represents the objects "state" and is typically the subject of an objects methods (meaning the methods can be used to change the values within the attributes thereby changing the "state" of the object).
+
 #### [[Class]]:
 > A user-defined prototype for an object that defines a set of attributes that characterize any object of the class. The attributes are data members (class variables and instance variables) and methods, accessed via dot notation.
 
