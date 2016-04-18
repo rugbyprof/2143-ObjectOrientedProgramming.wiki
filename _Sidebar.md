@@ -1,13 +1,16 @@
 **OOP Concepts**
 
+* [[Terminology ]]
+
 * [[Class]]
     * [[Attributes]]
     * [[Methods]]
         * [[Constructor]]
         * [[Destructor]]
 
-* [[Primary Key]]
-* [[Stored Programs ]]
+* [[Inheritance]]
+* [[Static Methods]]
+* [[Abstract Classes]]
     * [[Triggers]]
     * [[Stored Procedures]]
     * [[Stored Functions]]
