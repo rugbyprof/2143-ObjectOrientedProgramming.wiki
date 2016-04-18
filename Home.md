@@ -6,6 +6,9 @@
 #### Class variable: 
 > A variable that is shared by all instances of a class. Class variables are defined within a class but outside any of the class's methods. Class variables are not used as frequently as instance variables are.
 
+#### Constructor:
+> It is a special type of subroutine called to create an [[object]]. It prepares the new object for use, often accepting arguments that the constructor uses to set required member variables.
+
 #### Data member: 
 > A class variable or instance variable that holds data associated with a class and its objects.
 
@@ -45,5 +48,6 @@
 ***
 ## Sources:
 1. https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)
+2. https://en.wikipedia.org/wiki/Constructor_(object-oriented_programming)
 2. http://www.python-course.eu/object_oriented_programming.php
 3. http://www.tutorialspoint.com/python/python_classes_objects.htm
