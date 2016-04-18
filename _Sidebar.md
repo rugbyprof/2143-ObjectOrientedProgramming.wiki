@@ -1,18 +1,20 @@
-* [[Home]]
+** OOP **
 
-**General Terms**
+    * [[Home]]
 
-* [[Terms]]
+    **General Terms**
+
+    * [[Terms]]
 
 
-* [[Class]]
-* [[Attributes]]
-* [[Methods]]
-* [[Constructor]]
-* [[Destructor]]
-* [[Inheritance]]
-* [[Static Methods]]
-* [[Abstract Classes]]
+    * [[Class]]
+    * [[Attributes]]
+    * [[Methods]]
+    * [[Constructor]]
+    * [[Destructor]]
+    * [[Inheritance]]
+    * [[Static Methods]]
+    * [[Abstract Classes]]
 
 **Inheritance**
 
