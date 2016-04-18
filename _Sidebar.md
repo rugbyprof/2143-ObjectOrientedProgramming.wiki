@@ -1,7 +1,9 @@
-**OOP Concepts**
-
 * [[Home]]
+
 ** General Terms **
+* [[Terms]]
+
+
 * [[Class]]
 * [[Attributes]]
 * [[Methods]]
