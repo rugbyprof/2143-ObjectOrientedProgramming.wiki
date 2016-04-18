@@ -20,6 +20,9 @@
 #### Function overloading: 
 > The assignment of more than one behavior to a particular function. The operation performed varies by the types of objects or arguments involved.
 
+#### Immutable
+>
+
 #### Information hiding:
 > This is a type of encapsulation can be used to hide data members and members function... Under this definition, encapsulation means that the internal representation of an object is generally hidden from view outside of the object's definition. Typically, only the object's own methods can directly inspect or manipulate its fields.
 
@@ -37,6 +40,11 @@
 
 #### Method : 
 > A special kind of function that is defined in a class definition.
+
+#### Mutable:
+>
+
+
 
 #### Object: 
 > A unique instance of a data structure that's defined by its class. An object comprises both data members (class variables and instance variables) and methods.
