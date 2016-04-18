@@ -1,6 +1,6 @@
 **OOP Concepts**
 
-*[[Home]]
+* [[Home]]
 * [[Class]]
     * [[Attributes]]
     * [[Methods]]
