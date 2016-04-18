@@ -1,11 +1,9 @@
 **OOP**
 * [[Home]]
 
-**General Terms**
+**Overview**
 
-* [[Terms]]
-
-
+* [[Definitions]]
 * [[Class]]
 * [[Attributes]]
 * [[Methods]]
@@ -15,7 +13,11 @@
 * [[Static Methods]]
 * [[Abstract Classes]]
 
+**Polymorphism**
+
 **Inheritance**
 
-**Storage**
+**Composition**
+
+**Delegation**
 
