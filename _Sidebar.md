@@ -1,11 +1,11 @@
-**RDBMS Concepts**
+**OOP Concepts**
 
-* [[Sample Database]]
+* [[Class]]
+    * [[Attributes]]
+    * [[Methods]]
+        * [[Constructor]]
+        * [[Destructor]]
 
-* [[Table]]
-* [[Field]]
-* [[Record, Row, or Tuple]]
-* [[Column]]
 * [[Primary Key]]
 * [[Stored Programs ]]
     * [[Triggers]]
