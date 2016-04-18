@@ -1,6 +1,6 @@
 * [[Home]]
 
-** General Terms **
+**General Terms**
 
 * [[Terms]]
 
