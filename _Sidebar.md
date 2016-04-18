@@ -5,6 +5,7 @@
 
 * [[Definitions]]
 * [[Class]]
+* [[Immutable]]
 * [[Attributes]]
 * [[Methods]]
 * [[Constructor]]
