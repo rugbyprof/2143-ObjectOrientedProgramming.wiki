@@ -100,6 +100,11 @@ Another article can be found here: https://codehabitude.com/2013/12/24/python-ob
 
 Source:[3]
 
+Sources:
+1. https://docs.python.org/2/reference/datamodel.html
+2. http://www.blog.pythonlibrary.org/2014/01/17/how-to-create-immutable-classes-in-python/
+3. https://www.linkedin.com/pulse/20140528113353-16837833-6-benefits-of-programming-with-immutable-objects-in-java
+
 [1]: https://docs.python.org/2/reference/datamodel.html
 [2]: http://www.blog.pythonlibrary.org/2014/01/17/how-to-create-immutable-classes-in-python/
 [3]: https://www.linkedin.com/pulse/20140528113353-16837833-6-benefits-of-programming-with-immutable-objects-in-java
