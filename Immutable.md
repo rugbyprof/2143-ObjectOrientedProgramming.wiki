@@ -2,7 +2,7 @@ Needs fixing:
 
 An object’s type determines the operations that the object supports (e.g., “does it have a length?”) and also defines the possible values for objects of that type. The type() function returns an object’s type (which is an object itself). The value of some objects can change. Objects whose value can change are said to be mutable; objects whose value is unchangeable once they are created are called immutable. (The value of an immutable container object that contains a reference to a mutable object can change when the latter’s value is changed; however the container is still considered immutable, because the collection of objects it contains cannot be changed. So, immutability is not strictly the same as having an unchangeable value, it is more subtle.) An object’s mutability is determined by its type; for instance, numbers, strings and tuples are immutable, while dictionaries and lists are mutable.
 
-Source: [1]
+Source: [ [1] ]
 
 
 ### Mutable Class (monkey patching)
@@ -85,7 +85,7 @@ This is because we have overridden the `__setattr__` method. You could just over
 
 If you do any reading about slots, you will quickly find that using slots in this manner is discouraged. Why? Because slots were created primarily as a memory optimization (it reduces attribute access time).
 
-Source: [2]
+Source: [ [2] ]
 
 Another article can be found here: https://codehabitude.com/2013/12/24/python-objects-mutable-vs-immutable/
 
@@ -98,9 +98,10 @@ Another article can be found here: https://codehabitude.com/2013/12/24/python-ob
 1. The internal state of your program will be consistent even if you have exceptions.
 1. References to immutable objects can be cached as they are not going to change.
 
-Source:[3]
+Source: [ [3] ]
 
 Sources:
+
 1. https://docs.python.org/2/reference/datamodel.html
 2. http://www.blog.pythonlibrary.org/2014/01/17/how-to-create-immutable-classes-in-python/
 3. https://www.linkedin.com/pulse/20140528113353-16837833-6-benefits-of-programming-with-immutable-objects-in-java
