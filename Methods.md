@@ -21,9 +21,9 @@ In this example, deposit(), withdraw(), and even \__init\__() are considered met
 ### Difference between functions and methods in python
 A method differs from a function only in two aspects:
 
-it belongs to a class and it is defined within a class
-the first parameter in the definition of a method has to be a reference "self" to the instance of the class
-a method is called without this parameter "self"
+* it belongs to a class and it is defined within a class
+* the first parameter in the definition of a method has to be a reference "self" to the instance of the class
+* a method is called without this parameter "self"
 
 Source: [ [2] ]
 
