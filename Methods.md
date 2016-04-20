@@ -53,7 +53,7 @@ As you can see, deposit() is adding to the value of the balance, thus it is modi
 
 An example of a manager method is a constructor. Python doesn't have explicit constructors like C++ or Java, but the \__init\__() method in Python is something similar, though it is strictly speaking not a constructor. 
 
-Here's an example of the correct usage of __init__()
+Here's an example of the correct usage of \__init\__()
 ```python
 class BankAccount(object):
    def __init__(self, holder, number, balance,credit_line=1500): 
@@ -62,7 +62,7 @@ class BankAccount(object):
         self.Balance = balance
         self.CreditLine = credit_line
 ```
-The __init__() method is used to initialize the instance variables of an object.
+The \__init\__() method is used to initialize the instance variables of an object.
 
 Source: [ [2] ]
 
