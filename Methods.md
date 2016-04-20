@@ -16,7 +16,7 @@ class BankAccount(object):
     def withdraw(self):
         pass
 ```
-In this example, deposit(), withdraw(), and even __init__() are considered methods.
+In this example, deposit(), withdraw(), and even \__init\__() are considered methods.
 
 ### Difference between functions and methods in python
 A method differs from a function only in two aspects:
