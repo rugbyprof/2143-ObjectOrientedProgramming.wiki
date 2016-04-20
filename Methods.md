@@ -53,8 +53,6 @@ As you can see, deposit() is adding to the value of the balance, thus it is modi
 
 For examples of manager methods, see the wiki pages [Constructor] and [Destructor].
 
-Source: [ [2] ]
-
 Sources:
 
 1. https://en.wikipedia.org/wiki/Method_(computer_programming)
