@@ -27,6 +27,14 @@ A method differs from a function only in two aspects:
 
 Source: [ [2] ]
 
+### Types of methods
+There are three main types of methods: 
+* Accessor methods that are used to read data values of an object. 
+* Mutator methods that are used to modify the data of an object
+* Manager methods that are used to initialize and destroy objects of a class, e.g. constructors and destructors
+
+Source: [ [1] ]
+
 Sources:
 
 1. https://en.wikipedia.org/wiki/Method_(computer_programming)
