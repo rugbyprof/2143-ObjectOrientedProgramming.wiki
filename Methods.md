@@ -41,8 +41,7 @@ class BankAccount(object):
     def getBalance(self):
         return self.balance
 ```
-As you can see, getBalance() only retrieves the current balance but doesn't 
-
+As you can see, getBalance() only retrieves the current balance and doesn't edit any data members.
 Sources:
 
 1. https://en.wikipedia.org/wiki/Method_(computer_programming)
