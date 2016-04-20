@@ -40,3 +40,8 @@ For new-style classes, the method resolution order changes dynamically to suppor
 With new-style classes, dynamic ordering is necessary because all cases of multiple inheritance exhibit one or more diamond relationships (where at least one of the parent classes can be accessed through multiple paths from the bottommost class). For example, all new-style classes inherit from object, so any case of multiple inheritance provides more than one path to reach object. To keep the base classes from being accessed more than once, the dynamic algorithm linearizes the search order in a way that preserves the left-to-right ordering specified in each class, that calls each parent only once, and that is monotonic (meaning that a class can be subclassed without affecting the precedence order of its parents). Taken together, these properties make it possible to design reliable and extensible classes with multiple inheritance.
 
 Source [(2)](https://docs.python.org/2/tutorial/classes.html#inheritance)
+
+
+Sources:  
+1. http://www.adobe.com/devnet/actionscript/learning/oop-concepts/inheritance.html  
+2. https://docs.python.org/2/tutorial/classes.html#inheritance
