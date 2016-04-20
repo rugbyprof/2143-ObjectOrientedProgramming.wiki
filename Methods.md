@@ -35,6 +35,14 @@ There are three main types of methods:
 
 Source: [ [1] ]
 
+Here's an example of an accessor method.
+```python
+class BankAccount(object):
+    def getBalance(self):
+        return self.balance
+```
+As you can see, getBalance() only retrieves the current balance but doesn't 
+
 Sources:
 
 1. https://en.wikipedia.org/wiki/Method_(computer_programming)
