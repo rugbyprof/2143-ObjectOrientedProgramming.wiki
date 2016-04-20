@@ -30,8 +30,8 @@ Source: [ [2] ]
 ### Types of methods
 There are three main types of methods: 
 * Accessor methods that are used to read data values of an object. 
-* Mutator methods that are used to modify the data of an object
-* Manager methods that are used to initialize and destroy objects of a class, e.g. constructors and destructors
+* Mutator methods that are used to modify the data of an object.
+* Manager methods that are used to initialize and destroy objects of a class, e.g. constructors and destructors.
 
 Source: [ [1] ]
 
@@ -50,6 +50,21 @@ class BankAccount(object):
         self.balance += amount
 ```
 As you can see, deposit() is adding to the value of the balance, thus it is modifying(or mutating) a data member.
+
+An example of a manager method is a constructor. Python doesn't have explicit constructors like C++ or Java, but the \__init\__() method in Python is something similar, though it is strictly speaking not a constructor. 
+
+Here's an example of the correct usage of __init__()
+```python
+class BankAccount(object):
+   def __init__(self, holder, number, balance,credit_line=1500): 
+        self.Holder = holder 
+        self.Number = number 
+        self.Balance = balance
+        self.CreditLine = credit_line
+```
+The __init__() method is used to initialize the instance variables of an object.
+
+Source: [ [2] ]
 
 Sources:
 
