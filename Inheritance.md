@@ -4,7 +4,7 @@ In object-oriented programming, inheritance enables new objects to take on the p
 
 Subclasses and superclasses can be understood in terms of the is a relationship. A subclass is a more specific instance of a superclass. For example, an orange is a citrus fruit, which is a fruit. A shepherd is a dog, which is an animal. A clarinet is a woodwind instrument, which is a musical instrument. If the is a relationship does not exist between a subclass and superclass, you should not use inheritance. An orange is a fruit; so it is okay to write an Orange class that is a subclass of a Fruit class. As a contrast, a kitchen has a sink. It would not make sense to say a kitchen is a sink or that a sink is a kitchen. The has a relationship indicates composition (see Object-oriented programming concepts: Composition and aggregation) rather than inheritance.
 
-Source [[(1)]]
+Source [(1)](http://www.adobe.com/devnet/actionscript/learning/oop-concepts/inheritance.html)
 
 The syntax for a derived class definition looks like this:
 ```python
@@ -39,4 +39,4 @@ For new-style classes, the method resolution order changes dynamically to suppor
 
 With new-style classes, dynamic ordering is necessary because all cases of multiple inheritance exhibit one or more diamond relationships (where at least one of the parent classes can be accessed through multiple paths from the bottommost class). For example, all new-style classes inherit from object, so any case of multiple inheritance provides more than one path to reach object. To keep the base classes from being accessed more than once, the dynamic algorithm linearizes the search order in a way that preserves the left-to-right ordering specified in each class, that calls each parent only once, and that is monotonic (meaning that a class can be subclassed without affecting the precedence order of its parents). Taken together, these properties make it possible to design reliable and extensible classes with multiple inheritance.
 
-Source [[(2)]]
+Source [(2)](https://docs.python.org/2/tutorial/classes.html#inheritance)
