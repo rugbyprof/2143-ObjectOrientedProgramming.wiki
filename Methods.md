@@ -42,6 +42,15 @@ class BankAccount(object):
         return self.balance
 ```
 As you can see, getBalance() only retrieves the current balance and doesn't edit any data members.
+
+Here's an example of a mutator method.
+```python
+class BankAccount(object):
+    def deposit(self, amount):
+        self.balance += amount
+```
+As you can see, deposit() is adding to the value of the balance, thus it is modifying(or mutating) a data member.
+
 Sources:
 
 1. https://en.wikipedia.org/wiki/Method_(computer_programming)
