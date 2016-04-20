@@ -51,18 +51,7 @@ class BankAccount(object):
 ```
 As you can see, deposit() is adding to the value of the balance, thus it is modifying(or mutating) a data member.
 
-An example of a manager method is a constructor. Python doesn't have explicit constructors like C++ or Java, but the \__init\__() method in Python is something similar, though it is strictly speaking not a constructor. 
-
-Here's an example of the correct usage of \__init\__()
-```python
-class BankAccount(object):
-   def __init__(self, holder, number, balance,credit_line=1500): 
-        self.Holder = holder 
-        self.Number = number 
-        self.Balance = balance
-        self.CreditLine = credit_line
-```
-The \__init\__() method is used to initialize the instance variables of an object.
+For examples of manager methods, see the wiki pages [Constructor] and [Destructor].
 
 Source: [ [2] ]
 
@@ -73,3 +62,5 @@ Sources:
 
 [1]: https://en.wikipedia.org/wiki/Method_(computer_programming)
 [2]: http://www.python-course.eu/object_oriented_programming.php
+[Constructor]: https://github.com/rugbyprof/2143-ObjectOrientedProgramming/wiki/Constructor
+[Destructor]: https://github.com/rugbyprof/2143-ObjectOrientedProgramming/wiki/Destructor
