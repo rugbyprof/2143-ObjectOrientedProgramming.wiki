@@ -6,19 +6,31 @@ Basically, a method is just a type of function that is defined in a class defini
 Here's a simple example of some methods.
 
 ```python
-class Window(object):
+class BankAccount(object):
     def __init__(self):
         pass
     
-    def open(self):
+    def deposit(self):
         pass
     
-    def close(self):
+    def withdraw(self):
         pass
 ```
+In this example, deposit(), withdraw(), and even __init__() are considered methods.
+
+### Difference between functions and methods in python
+A method differs from a function only in two aspects:
+
+it belongs to a class and it is defined within a class
+the first parameter in the definition of a method has to be a reference "self" to the instance of the class
+a method is called without this parameter "self"
+
+Source: [ [2] ]
 
 Sources:
 
 1. https://en.wikipedia.org/wiki/Method_(computer_programming)
+2. http://www.python-course.eu/object_oriented_programming.php
 
 [1]: https://en.wikipedia.org/wiki/Method_(computer_programming)
+[2]: http://www.python-course.eu/object_oriented_programming.php
