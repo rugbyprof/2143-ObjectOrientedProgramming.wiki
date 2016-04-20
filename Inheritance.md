@@ -20,4 +20,4 @@ The name BaseClassName must be defined in a scope containing the derived class d
 class DerivedClassName(modname.BaseClassName):
 ```
 
-Source [[(1)]]
+Source [[(2)]]
