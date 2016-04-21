@@ -32,9 +32,11 @@ Source: [ [2] ]
 
 Let us look at an example.
 
+``` Java
 public interface Vegetarian{}
 public class Animal{}
 public class Deer extends Animal implements Vegetarian{}
+```
 Now, the Deer class is considered to be polymorphic since this has multiple inheritance. Following are true for the above example:
 
 A Deer IS-A Animal
@@ -46,11 +48,12 @@ A Deer IS-A Deer
 A Deer IS-A Object
 
 When we apply the reference variable facts to a Deer object reference, the following declarations are legal:
-
+```Java
 Deer d = new Deer();
 Animal a = d;
 Vegetarian v = d;
 Object o = d;
+```
 All the reference variables d,a,v,o refer to the same Deer object in the heap.
 
 Sources:
