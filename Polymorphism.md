@@ -2,9 +2,9 @@ Generally, the ability to appear in many forms. In object-oriented programming, 
 
 Source: [ [1] ]
 
-###Examples:
+##Examples:
 
-##Python Example:
+###Python Example:
 We create two classes:  Bear and Dog, both  can make a distinct sound.  We then make two instances and call their action using the same method.
 ```python
 class Bear(object):
@@ -27,6 +27,31 @@ makeSound(dogObj)
 
 ```
 Source: [ [2] ]
+
+### Java Example:
+
+Let us look at an example.
+
+public interface Vegetarian{}
+public class Animal{}
+public class Deer extends Animal implements Vegetarian{}
+Now, the Deer class is considered to be polymorphic since this has multiple inheritance. Following are true for the above example:
+
+A Deer IS-A Animal
+
+A Deer IS-A Vegetarian
+
+A Deer IS-A Deer
+
+A Deer IS-A Object
+
+When we apply the reference variable facts to a Deer object reference, the following declarations are legal:
+
+Deer d = new Deer();
+Animal a = d;
+Vegetarian v = d;
+Object o = d;
+All the reference variables d,a,v,o refer to the same Deer object in the heap.
 
 Sources:
 
