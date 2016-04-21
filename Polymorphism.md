@@ -68,7 +68,9 @@ Sources:
 1. http://www.webopedia.com/TERM/P/polymorphism.html
 2. https://pythonspot.com/en/poylmorphism/
 3. http://www.tutorialspoint.com/java/java_polymorphism.htm
+4. http://www.tutorial4us.com/cpp/cpp-polymorphism
 
 [1]: http://www.webopedia.com/TERM/P/polymorphism.html
-[2]:https://pythonspot.com/en/poylmorphism/
+[2]: https://pythonspot.com/en/poylmorphism/
 [3]: http://www.tutorialspoint.com/java/java_polymorphism.htm
+[4]: http://www.tutorial4us.com/cpp/cpp-polymorphism
