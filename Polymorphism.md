@@ -2,11 +2,11 @@ Generally, the ability to appear in many forms. In object-oriented programming, 
 
 Source: [ [1] ]
 
-###Example:
+###Examples:
 
-Polymorphism in Python with a function:
+##Python Example:
 We create two classes:  Bear and Dog, both  can make a distinct sound.  We then make two instances and call their action using the same method.
-
+```python
 class Bear(object):
     def sound(self):
         print "Groarrr"
@@ -24,6 +24,8 @@ dogObj = Dog()
  
 makeSound(bearObj)
 makeSound(dogObj)
+
+```
 Sources:
 
 
