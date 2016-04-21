@@ -2,6 +2,7 @@ Generally, the ability to appear in many forms. In object-oriented programming, 
 
 Source: [ [1] ]
 
+ 
 ##Real life example of polymorphism:
 Suppose if you are in class room that time you behave like a student, when you are in market at that time you behave like a customer, when you at your home at that time you behave like a son or daughter, Here one person have different-different behaviors.
 ![](http://www.tutorial4us.com/cpp/images/oops/polymorphism-example.png)
