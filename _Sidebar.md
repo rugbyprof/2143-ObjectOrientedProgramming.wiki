@@ -19,7 +19,7 @@
 
 **Inheritance**
 
-**Composition**
+*[[Composition]]
 
 **Delegation**
 
