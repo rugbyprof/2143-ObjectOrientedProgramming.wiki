@@ -26,9 +26,12 @@ makeSound(bearObj)
 makeSound(dogObj)
 
 ```
+Source: [ [2] ]
 Sources:
 
 
 1. http://www.webopedia.com/TERM/P/polymorphism.html
+2. https://pythonspot.com/en/poylmorphism/
 
 [1]: http://www.webopedia.com/TERM/P/polymorphism.html
+[2]:https://pythonspot.com/en/poylmorphism/
