@@ -14,6 +14,7 @@
 * [[Static Methods]]
 * [[Abstract Classes]]
 * [[Whatever]]
+* [[Polymorphism]]
 
 **Polymorphism**
 
