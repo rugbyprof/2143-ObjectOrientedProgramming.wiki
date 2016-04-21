@@ -4,6 +4,5 @@ Source: [[1]]
 
 Sources:
 1. http://www.webopedia.com/TERM/P/polymorphism.html
-2. 
 
 [1]: http://www.webopedia.com/TERM/P/polymorphism.html
