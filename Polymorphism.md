@@ -4,13 +4,13 @@ Source: [ [1] ]
 
 #Examples:
 
-##Real life example of polymorphism:
+### Real life example of polymorphism:
 Suppose if you are in class room that time you behave like a student, when you are in market at that time you behave like a customer, when you at your home at that time you behave like a son or daughter, Here one person have different-different behaviors.
 ![](http://www.tutorial4us.com/cpp/images/oops/polymorphism-example.png)
 
 Source: [ [4] ]
 
-###Python Example:
+### Python Example:
 We create two classes:  Bear and Dog, both  can make a distinct sound.  We then make two instances and call their action using the same method.
 ```python
 class Bear(object):
