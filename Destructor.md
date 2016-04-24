@@ -5,22 +5,25 @@ Source: [ [1] ]
 
 ###Syntax in different languages:
 In C++, destructors have the same name as the class of which they are associated with, but prefixed with a tilde (~).  
-In Python, the destructor method is named "__del__".  
-Source: [ [2] ]  
+In Python, the destructor method is named "__del__". 
+In Java, there are no destructors   because java objects are all heap allocated and garbage collected. Instead Java doess support finalizers that are meant to safeguard objects that handle native resources like sockets,window handles, file handles, and etc.
+Source: [ [2] [3] ]  
 
 ##Example Code:
 ###C++:
 
-Source: [ [3] ] 
+Source: [ [4] ] 
 ###Python:
 
-Source: [ [4] ]  
+Source: [ [5] ]  
 1.https://www.techopedia.com/definition/24284/destructor  
 2.https://docs.python.org/2/reference/datamodel.html#object.__del__  
-3.  
+3.http://stackoverflow.com/questions/171952/is-there-a-destructor-for-java  
 4.  
-  
+5.  
+
 [1]:https://www.techopedia.com/definition/24284/destructor  
 [2]:https://docs.python.org/2/reference/datamodel.html#object.__del__  
-[3]:  
-[4]:
+[3]:http://stackoverflow.com/questions/171952/is-there-a-destructor-for-java  
+[4]:  
+[5]:
