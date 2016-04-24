@@ -13,6 +13,11 @@ Source: [ [1] ]
 Source:  [ [2] ] 
 ###Python:
 
-Source: [ [3] ] 
-1.https://docs.python.org/2/reference/datamodel.html#object.__del__
-[1]:https://docs.python.org/2/reference/datamodel.html#object.__del__
+Source: [ [3] ]  
+1.https://docs.python.org/2/reference/datamodel.html#object.__del__  
+2.  
+3.  
+
+[1]:https://docs.python.org/2/reference/datamodel.html#object.__del__  
+[2]:  
+[3]:
