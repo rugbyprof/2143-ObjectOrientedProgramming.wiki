@@ -150,7 +150,7 @@ Of course, the __init__() method may have arguments for greater flexibility. In 
 
 
 
-###Sources:
+##Sources:
 
   1. http://www.tutorialspoint.com/python/python_classes_objects.htm
   2. http://www.cplusplus.com/doc/tutorial/classes/ 
