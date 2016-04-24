@@ -12,6 +12,7 @@ Source: [ [2] , [3] ]
 ##Example Code:
 
 ###C++:
+Destructors in c++ have the same name as the class.
 ```c++
 #include <iostream>
  
@@ -43,16 +44,29 @@ Source: [ [4] ]
 
 ###Python:
 ```python
+class Point:
+   def __init( self, x=0, y=0):
+      self.x = x
+      self.y = y
+   def __del__(self):
+      class_name = self.__class__.__name__
+      print class_name, "destroyed"
+
+pt1 = Point()
+
+#Destructor __del__ is called by "del"
+del pt1
+```
 Source: [ [5] ]  
 ##Sources:
 1.https://www.techopedia.com/definition/24284/destructor  
 2.https://docs.python.org/2/reference/datamodel.html#object.__del__  
 3.http://stackoverflow.com/questions/171952/is-there-a-destructor-for-java  
-4.  
-5.  
+4.http://www.tutorialspoint.com/cplusplus/cpp_constructor_destructor.htm  
+5.http://code.runnable.com/UrvLAdnKp0A9AA3s/destructor-in-python-__del__-for-destructors  
 
 [1]:https://www.techopedia.com/definition/24284/destructor  
 [2]:https://docs.python.org/2/reference/datamodel.html#object.__del__  
 [3]:http://stackoverflow.com/questions/171952/is-there-a-destructor-for-java  
-[4]:  
-[5]:
+[4]:http://www.tutorialspoint.com/cplusplus/cpp_constructor_destructor.htm  
+[5]:http://code.runnable.com/UrvLAdnKp0A9AA3s/destructor-in-python-__del__-for-destructors
