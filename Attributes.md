@@ -92,6 +92,8 @@ Source:[ [4] ]
 
 (With modification)
 
+For more examples of Accessor and Mutator methods see the wiki page [Methods].
+
 Sources:
    1. https://en.wikibooks.org/wiki/A-level_Computing/AQA/Paper_1/Fundamentals_of_programming/Object-oriented_programming
    2. https://www.toptal.com/python/python-class-attributes-an-overly-thorough-guide
@@ -102,3 +104,4 @@ Sources:
 [2]:https://www.toptal.com/python/python-class-attributes-an-overly-thorough-guide
 [3]:http://www.tutorialspoint.com/cplusplus/cpp_classes_objects.htm
 [4]:http://www.cplusplus.com/forum/beginner/30452/
+[Methods]:https://github.com/rugbyprof/2143-ObjectOrientedProgramming/wiki/Methods
