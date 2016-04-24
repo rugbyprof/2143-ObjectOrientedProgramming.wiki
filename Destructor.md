@@ -10,11 +10,39 @@ In Java, there are no destructors   because java objects are all heap allocated 
 Source: [ [2] , [3] ]  
 
 ##Example Code:
+
 ###C++:
-
+```c++
+#include <iostream>
+ 
+using namespace std;
+ 
+class Line
+{
+   public:
+      void setLength( double len );
+      double getLength( void );
+      Line();   // This is the constructor declaration
+      ~Line();  // This is the destructor: declaration
+ 
+   private:
+      double length;
+};
+ 
+// Member functions definitions including constructor
+Line::Line(void)
+{
+    cout << "Object is being created" << endl;
+}
+Line::~Line(void)
+{
+    cout << "Object is being deleted" << endl;
+}
+```
 Source: [ [4] ] 
-###Python:
 
+###Python:
+```python
 Source: [ [5] ]  
 ##Sources:
 1.https://www.techopedia.com/definition/24284/destructor  
