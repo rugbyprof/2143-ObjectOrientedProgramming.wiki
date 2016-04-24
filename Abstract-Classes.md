@@ -13,3 +13,8 @@ An abstract class has at least one abstract method. An abstract method will not 
 
 
 ###Example:
+
+
+###Sources:
+
+<https://www.techopedia.com/definition/17408/abstract-class>
