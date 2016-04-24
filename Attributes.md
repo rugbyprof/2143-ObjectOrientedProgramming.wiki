@@ -9,7 +9,7 @@ Every Attribute is a Variable, with three special features:
 
 3) Attributes can optionally be made visible to other code, but made uneditable (only the code (Methods) in the Attribute's    Object can edit the Attribute)
 
-Source [ [1] ]
+Source: [ [1] ]
 ## Examples
 ### Python:
 A class attribute is an attribute of the class (circular, I know), rather than an attribute of an instance of a class.
@@ -26,10 +26,10 @@ class MyClass(object):
 
 Note that all instances of the class have access to class_var, and that it can also be accessed as a property of the class itself
 
-Source [ [2] ]
+Source: [ [2] ]
 
 ## C++
-Here the attributes of the Class Box are made public meaning they can be directly accessed by the user as you can see in the example below.
+Here the attributes of _Class Box_ are made public meaning they can be directly accessed by the user as you can see in the example below.
 
 ```C++
 class Box
@@ -51,7 +51,57 @@ int main( )
    Box1.length = 6.0; 
    Box1.breadth = 7.0;
 ```
+Source: [ [3] ]
+
+Here is an example of a Private attribute that is being changed using a **Mutator** method within the class. Attributes that are made private can only be changed this way.
+
+```C++
+class Time
+{
+        private:
+                double x;
+
+        public:
+              void  setx(double p);
+
+
+};
+
+// Functions of Time
+void Time::setx(double p)
+{
+    x =p;
+}
+```
+Source:[ [4] ]
+
+Now, lets say you don't want to change the value of x, but you need its value. In this case you need an **Accessor** method to return the value of x because it is still not accessible directly. Here is the same class with an added accsessor method to return x. (written in-line)
+
+```C++
+class Time
+{
+        private:
+                double x;
+
+        public:
+              void  setx(double p);
+              double getx(){return x}
+
+              
+};
+
+```
+Source:[ [4] ] 
+
+(With modification)
+
 Sources:
    1. https://en.wikibooks.org/wiki/A-level_Computing/AQA/Paper_1/Fundamentals_of_programming/Object-oriented_programming
    2. https://www.toptal.com/python/python-class-attributes-an-overly-thorough-guide
    3. http://www.tutorialspoint.com/cplusplus/cpp_classes_objects.htm
+   4. http://www.cplusplus.com/forum/beginner/30452/
+
+[1]:https://en.wikibooks.org/wiki/A-level_Computing/AQA/Paper_1/Fundamentals_of_programming/Object-oriented_programming
+[2]:https://www.toptal.com/python/python-class-attributes-an-overly-thorough-guide
+[3]:http://www.tutorialspoint.com/cplusplus/cpp_classes_objects.htm
+[4]:http://www.cplusplus.com/forum/beginner/30452/
