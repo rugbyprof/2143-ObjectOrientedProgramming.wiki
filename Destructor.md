@@ -6,8 +6,8 @@ Source: [ [1] ]
 ###Syntax in different languages:
 In C++, destructors have the same name as the class of which they are associated with, but prefixed with a tilde (~).  
 In Python, the destructor method is named "__del__". 
-In Java, there are no destructors   because java objects are all heap allocated and garbage collected. Instead Java doess support finalizers that are meant to safeguard objects that handle native resources like sockets,window handles, file handles, and etc.
-Source: [ [2] [3] ]  
+In Java, there are no destructors   because java objects are all heap allocated and garbage collected. Instead Java doess support finalizers that are meant to safeguard objects that handle native resources like sockets,window handles, file handles, and etc.  
+Source: [ [2,3] ]  
 
 ##Example Code:
 ###C++:
