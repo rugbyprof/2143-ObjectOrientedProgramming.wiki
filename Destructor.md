@@ -2,13 +2,17 @@ A destructor is the polar opposite to the constructor. It is a method that is, a
 
 ##Destructor  
 
-###Syntax in different languages
+###Syntax in different languages:
 In C++, destructors have the same name as the class of which they are associated with, but prefixed with a tilde (~).  
 In Python, the destructor method is named "__del__".  
 Source: [ [1] ]  
 
-###Example Code
+##Example Code:
+###C++:
 
+Source:  [ [2] ] 
+###Python:
 
+Source: [ [3] ] 
 1.https://docs.python.org/2/reference/datamodel.html#object.__del__
 [1]:https://docs.python.org/2/reference/datamodel.html#object.__del__
