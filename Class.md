@@ -1,8 +1,8 @@
-[Source 1]
+###[Source 1]
 
 A user-defined prototype for an object that defines a set of attributes that characterize any object of the class. The attributes are data members (class variables and instance variables) and methods, accessed via dot notation.
 
-[Source 2]
+###[Source 2]
 
 ##C++
 
@@ -150,6 +150,8 @@ Of course, the __init__() method may have arguments for greater flexibility. In 
 
 
 
-Sources: 
-1. http://www.tutorialspoint.com/python/python_classes_objects.htm
-2. https://docs.python.org/2/tutorial/classes.html
+###Sources:
+
+  1. http://www.tutorialspoint.com/python/python_classes_objects.htm
+  2. http://www.cplusplus.com/doc/tutorial/classes/ 
+  3. https://docs.python.org/2/tutorial/classes.html
