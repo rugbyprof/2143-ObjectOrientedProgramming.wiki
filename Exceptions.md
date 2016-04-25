@@ -30,6 +30,8 @@ Traceback (most recent call last):
 ZeroDivisionError: int division or modulo by zero
 ```
 
+This page ([Built-in Exceptions](https://docs.python.org/2/library/exceptions.html)) lists the built-in exceptions and their meanings.
+
 Sometimes these exceptions are indicators of something wrong in our program, but they also occur in legitimate situations. A ```ZeroDivisionError ``` doesn’t always mean we received invalid input, just different input. There user may have entered a zero by mistakes, or on purpose, or it may represent a legitimate value such as an empty bank account or the age of a newborn child. 
 
 In Python, the words “error” and “exception” are used almost interchangeably. Errors are sometimes considered more dire than exceptions, but they are dealt with in exactly the same way. 
@@ -72,8 +74,6 @@ The last line of the error message indicates what happened. Exceptions come in d
 The rest of the line provides detail based on the type of exception and what caused it.
 
 The preceding part of the error message shows the context where the exception happened, in the form of a stack traceback. In general it contains a stack traceback listing source lines; however, it will not display lines read from standard input.
-
-This page ([Built-in Exceptions](https://docs.python.org/2/library/exceptions.html)) lists the built-in exceptions and their meanings.
 
 [Source 2]
 
