@@ -52,7 +52,7 @@ Notice the difference between the class name and the object name: In the previou
     int a;
   
 
-where int is the type name (the class) and a is the variable name (the object). 
+Where int is the type name (the class) and a is the variable name (the object). 
 
 After the declarations of Rectangle and rect, any of the public members of object rect can be accessed as if they were normal functions or normal variables, by simply inserting a dot (.) between object name and member name. This follows the same syntax as accessing the members of plain data structures. For example: 
 
@@ -114,7 +114,7 @@ Attribute references use the standard syntax used for all attribute references i
             return 'hello world'
 
 
-then MyClass.i and MyClass.f are valid attribute references, returning an integer and a function object, respectively. Class attributes can also be assigned to, so you can change the value of MyClass.i by assignment. __doc__ is also a valid attribute, returning the docstring belonging to the class: "A simple example class".
+Then MyClass.i and MyClass.f are valid attribute references, returning an integer and a function object, respectively. Class attributes can also be assigned to, so you can change the value of MyClass.i by assignment. __doc__ is also a valid attribute, returning the docstring belonging to the class: "A simple example class".
 
 Class instantiation uses function notation. Just pretend that the class object is a parameterless function that returns a new instance of the class. For example (assuming the above class):
 
@@ -122,7 +122,7 @@ Class instantiation uses function notation. Just pretend that the class object i
     x = MyClass()
 
 
-creates a new instance of the class and assigns this object to the local variable x.
+Creates a new instance of the class and assigns this object to the local variable x.
 
 The instantiation operation (“calling” a class object) creates an empty object. Many classes like to create objects with instances customized to a specific initial state. Therefore a class may define a special method named __init__(), like this:
 
