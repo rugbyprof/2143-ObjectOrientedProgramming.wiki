@@ -73,7 +73,7 @@ The rest of the line provides detail based on the type of exception and what cau
 
 The preceding part of the error message shows the context where the exception happened, in the form of a stack traceback. In general it contains a stack traceback listing source lines; however, it will not display lines read from standard input.
 
-Built-in Exceptions ([Built-in Exceptions](https://docs.python.org/2/library/exceptions.html)) lists the built-in exceptions and their meanings.
+This page ([Built-in Exceptions](https://docs.python.org/2/library/exceptions.html)) lists the built-in exceptions and their meanings.
 
 [Source 2]
 
