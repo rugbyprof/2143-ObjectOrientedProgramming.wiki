@@ -1,4 +1,3 @@
-#  **Exceptions**
 
 Programs are very fragile. It would be nice if code always returned a valid result, but sometimes a valid result can’t be calculated. It’s not possible to divide by zero, or to access the eighth item in a five-item list, for example.
 
@@ -7,6 +6,8 @@ In the old days, the only way around this was to rigorously check the inputs for
 Not so in the object-oriented world! 
 
 There are many different exception classes available and you can easily define more of your own. The one thing they all have in common is that they derive from a built-in class called ```BaseException ```. 
+
+[Source 1]
 
 ## **Example of Common Exceptions**
 
@@ -120,7 +121,95 @@ except:
     raise
 ```
 
+The ```try``` ... ```except``` statement has an optional _else clause_, which, when present, must follow all except clauses. It is useful for code that must be executed if the try clause does not raise an exception. For example:
+
+```python
+for arg in sys.argv[1:]:
+    try:
+        f = open(arg, 'r')
+    except IOError:
+        print 'cannot open', arg
+    else:
+        print arg, 'has', len(f.readlines()), 'lines'
+        f.close()
+```
+
+The use of the ```else``` clause is better than adding additional code to the ```try``` clause because it avoids accidentally catching an exception that wasn’t raised by the code being protected by the ```try``` ... ```except``` statement.
+
 [Source 2]
+
+## **Raising Exceptions**
+
+The ```raise``` statement allows the programmer to force a specified exception to occur. For example:
+
+```python
+raise NameError('HiThere')
+Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+NameError: HiThere
+```
+
+The sole argument to ```raise``` indicates the exception to be raised. This must be either an exception instance or an exception class (a class that derives from ```Exception```).
+
+If you need to determine whether an exception was raised but don’t intend to handle it, a simpler form of the ```raise``` statement allows you to re-raise the exception:
+
+```python
+try:
+     raise NameError('HiThere')
+except NameError:
+     print 'An exception flew by!'
+     raise
+
+An exception flew by!
+Traceback (most recent call last):
+     File "<stdin>", line 2, in <module>
+NameError: HiThere
+```
+
+[Source 2]
+
+
+## **User-defined Exceptions**
+
+Often, when we want to raise an exception, we find that none of the built-in exceptions are quite what we need. Luckily, it's very easy to define new exceptions of our own. The name of the class is usually designed to communicate what went wrong, and we can provide arbitrary arguments in the initializer to add additional information.
+
+All we have to do is inherit from the ```Exception``` class. We don't even have to ass any content to the class! We can, of course, extend ```BaseException``` directly, but then it will not be caught by generic ```except Exception``` clauses.
+
+Here's a simple exception we might use in a banking application:
+
+```python
+class InvalidWithdrawal(Exception):
+     pass
+
+raise InvalidWithdrawal ("You don't have $50 in your account")
+```
+
+The last line illustrates how to raise the newly defined exception. The ```Exception __init__``` method is designed to accept any arguments and store them as a tuple in an attribute named ```args```. This makes exceptions easier to define without needing to override ```__init__```.
+
+In this example, the default __init__() of Exception has been overridden. The new behavior simply creates the value attribute. This replaces the default behavior of creating the args attribute.
+
+```python
+class MyError(Exception):
+     def __init__(self, value):
+         self.value = value
+     def __str__(self):
+         return repr(self.value)
+
+try:
+     raise MyError(2*2)
+except MyError as e:
+     print 'My exception occurred, value:', e.value
+
+My exception occurred, value: 4
+
+raise MyError('oops!')
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+__main__.MyError: 'oops!'
+```
+
+[Source 1] [Source 2]
+
 
 ## **Sources**
 
