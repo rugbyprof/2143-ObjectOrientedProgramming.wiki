@@ -1,5 +1,5 @@
 Composition is a way of aggregating objects together by making some objects attributes of other objects.
-According to some formal definitions the term composition implies that the two objects are quite strongly linked – one object can be thought of as belonging exclusively to the other object. If the owner object ceases to exist, the owned object will probably cease to exist as well. If the link between two objects is weaker, and neither object has exclusive ownership of the other, it can also be called aggregation.
+According to some formal definitions the term composition implies that the two objects are quite strongly linked – one object can be thought of as belonging exclusively to the other object. If the owner object ceases to exist, the owned object will probably cease to exist as well. If the link between two objects is weaker, and neither object has exclusive ownership of the other, it can also be called aggregation.  
 Source: [ [1] ]
 
 Here are four classes which show several examples of aggregation and composition:
@@ -73,3 +73,4 @@ Sources:
 
 1. http://python-textbok.readthedocs.org/en/1.0/Object_Oriented_Programming.html#composition
 
+[1]:http://python-textbok.readthedocs.org/en/1.0/Object_Oriented_Programming.html#composition
