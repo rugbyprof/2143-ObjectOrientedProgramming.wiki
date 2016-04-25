@@ -16,6 +16,7 @@
 * [[Whatever]]
 * [[Polymorphism]]
 * [[Exceptions]]
+* [[Encapsulation]]
 
 **Polymorphism**
 
