@@ -1,0 +1,128 @@
+#  **Exceptions**
+
+Programs are very fragile. It would be nice if code always returned a valid result, but sometimes a valid result can’t be calculated. It’s not possible to divide by zero, or to access the eighth item in a five-item list, for example.
+
+In the old days, the only way around this was to rigorously check the inputs for every function to make sure they made sense. Typically functions had special return values to indicate an error condition; for example, they could return a negative number to indicate that a positive value couldn’t be calculated. Different numbers might be different errors occurred. Any code that called this function would have to explicitly check for an error condition and act accordingly. A lot of code didn’t bother to do this, and programs simply crashed.
+
+Not so in the object-oriented world! 
+
+There are many different exception classes available and you can easily define more of your own. The one thing they all have in common is that they derive from a built-in class called ```BaseException ```. 
+
+## **Example of Common Exceptions**
+
+**IndexError:**
+
+```python
+first = [1, 2, 3]
+print(first[3])
+Traceback (most recent call last): 
+	File “<stdin>”, line 1, in <module>
+IndexError: list index out of range
+```
+
+**ZeroDivisionError:**
+
+```python
+x = 5 / 0
+Traceback (most recent call last): 
+	File “<stdin>”, line 1, in <module>
+ZeroDivisionError: int division or modulo by zero
+```
+
+Sometimes these exceptions are indicators of something wrong in our program, but they also occur in legitimate situations. A ```ZeroDivisionError ``` doesn’t always mean we received invalid input, just different input. There user may have entered a zero by mistakes, or on purpose, or it may represent a legitimate value such as an empty bank account or the age of a newborn child. 
+
+In Python, the words “error” and “exception” are used almost interchangeably. Errors are sometimes considered more dire than exceptions, but they are dealt with in exactly the same way. 
+
+[Source 1]
+
+## **Syntax Errors**
+
+Syntax errors, also known as parsing errors, are perhaps the most common kind of complaint you get while you are still learning Python:
+
+```python 
+while True print 'Hello world’
+File "<stdin>", line 1, in <module>
+	while True print 'Hello world'
+                   ^
+SyntaxError: invalid syntax
+```
+
+The parser repeats the offending line and displays a little ‘arrow’ pointing at the earliest point in the line where the error was detected. The error is caused by (or at least detected at) the token preceding the arrow: in the example, the error is detected at the keyword ```print ```, since a colon (':') is missing before it. File name and line number are printed so you know where to look in case the input came from a script.
+
+[Source 2]
+
+## **Exceptions**
+
+Even if a statement or expression is syntactically correct, it may cause an error when an attempt is made to execute it. Errors detected during execution are called exceptions and are not unconditionally fatal: you will soon learn how to handle them in Python programs. Most exceptions are not handled by programs, however, and result in error messages as shown here:
+
+```python
+4 + spam*3
+Traceback (most recent call last):
+ 	File "<stdin>", line 1, in <module>
+NameError: name 'spam' is not defined
+
+'2' + 2
+Traceback (most recent call last):
+	File "<stdin>", line 1, in <module>
+TypeError: cannot concatenate 'str' and 'int' objects
+```
+The last line of the error message indicates what happened. Exceptions come in different types, and the type is printed as part of the message: the types in the example are ```ZeroDivisionError```, ```NameError``` and ```TypeError```. The string printed as the exception type is the name of the built-in exception that occurred. This is true for all built-in exceptions, but need not be true for user-defined exceptions (although it is a useful convention). Standard exception names are built-in identifiers (not reserved keywords).
+
+The rest of the line provides detail based on the type of exception and what caused it.
+
+The preceding part of the error message shows the context where the exception happened, in the form of a stack traceback. In general it contains a stack traceback listing source lines; however, it will not display lines read from standard input.
+
+Built-in Exceptions ([Built-in Exceptions](https://docs.python.org/2/library/exceptions.html)) lists the built-in exceptions and their meanings.
+
+[Source 2]
+
+## **Handling Exceptions**
+
+It is possible to write programs that handle selected exceptions. Look at the following example, which asks the user for input until a valid integer has been entered, but allows the user to interrupt the program (using Control-C or whatever the operating system supports); note that a user-generated interruption is signaled by raising the ```KeyboardInterrupt``` exception.
+
+```python
+while True:
+	try:
+		x = int(raw_input("Please enter a number: "))
+		break
+	except ValueError:
+		print "Oops!  That was no valid number.  Try again..."
+```
+The ```try``` statement works as follows.
+
+* 	First, the try clause (the statement(s) between the ```try``` and ```except```keywords) is executed.
+* 	If no exception occurs, the _except clause_ is skipped and execution of the ```try``` statement is finished.
+* 	If an exception occurs during execution of the try clause, the rest of the clause is skipped. Then if its type matches the exception named after the ```except``` keyword, the except clause is executed, and then execution continues after the ```try``` statement.
+* 	If an exception occurs which does not match the exception named in the except clause, it is passed on to outer ```try``` statements; if no handler is found, it is an _unhandled exception_ and execution stops with a message as shown above.
+
+A ```try``` statement may have more than one except clause, to specify handlers for different exceptions. At most one handler will be executed. Handlers only handle exceptions that occur in the corresponding try clause, not in other handlers of the same ```try``` statement. An except clause may name multiple exceptions as a parenthesized tuple, for example:
+
+```python
+except (RuntimeError, TypeError, NameError):
+	pass
+```
+
+The last except clause may omit the exception name(s), to serve as a wildcard. Use this with extreme caution, since it is easy to mask a real programming error in this way! It can also be used to print an error message and then re-raise the exception (allowing a caller to handle the exception as well):
+
+```python
+import sys
+
+try:
+    f = open('myfile.txt')
+    s = f.readline()
+    i = int(s.strip())
+except IOError as e:
+    print "I/O error({0}): {1}".format(e.errno, e.strerror)
+except ValueError:
+    print "Could not convert data to an integer."
+except:
+    print "Unexpected error:", sys.exc_info()[0]
+    raise
+```
+
+[Source 2]
+
+## **Sources**
+
+1. Phillips, D. (2010). Python 3 Object Oriented Programing. Birmingham, UK: Packt Publishing Ltd.
+2. https://docs.python.org/2/tutorial/errors.html
