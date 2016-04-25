@@ -89,7 +89,7 @@ Here is the complete example of class Rectangle:
     21   return 0;
     22 }
 
-[Source 3]
+Source: [ [3] ]
 ##Python:
 
 The simplest form of class definition looks like this:
