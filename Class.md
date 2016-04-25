@@ -26,9 +26,9 @@ Where class_name is a valid identifier for the class, object_names is an optiona
 
 Classes have the same format as plain data structures, except that they can also include functions and have these new things called access specifiers. An access specifier is one of the following three keywords: private, public or protected. These specifiers modify the access rights for the members that follow them:
 
-  * private members of a class are accessible only from within other members of the same class (or from their "friends").
+  * Private members of a class are accessible only from within other members of the same class (or from their "friends").
   
-  * protected members are accessible from other members of the same class (or from their "friends"), but also from 
+  * Protected members are accessible from other members of the same class (or from their "friends"), but also from 
     members of their derived classes.
   
   * Finally, public members are accessible from anywhere where the object is visible.*  
