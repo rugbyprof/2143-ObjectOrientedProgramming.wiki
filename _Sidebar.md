@@ -15,6 +15,7 @@
 * [[Abstract Classes]]
 * [[Whatever]]
 * [[Polymorphism]]
+* [[Exceptions]]
 
 **Polymorphism**
 
