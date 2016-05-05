@@ -17,12 +17,16 @@
 * [[Polymorphism]]
 * [[Exceptions]]
 * [[Encapsulation]]
+* [[Overloading]]
+* [[Overriding]]
+* [[Primitive Data Type]]
+* [[Abstract Data Type]]
 
 **Polymorphism**
 
 **Inheritance**
 
-*[[Composition]]
+[[Composition]]
 
 **Delegation**
 
