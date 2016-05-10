@@ -105,7 +105,8 @@ The program will throw a compile time error since b's reference type Animal does
         std::cout << "; Height = " << this->height;
     }
 The method print() in class TBox, by invoking the parent version of method print(), is also able to output the private variables length and width of the base class. Otherwise, these variables are inaccessible to TBox.   
-The following statements will instantiate objects of type TRectangle and TBox, and call their respective print() methods:
+The following statements will instantiate objects of type TRectangle and TBox, and call their respective print() methods:   
+
     int main(int argc, char** argv)
     {
         TRectangle rectangle(5.0, 3.0);
