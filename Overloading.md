@@ -1,3 +1,9 @@
+Need to organize into:
+- Operator overloading vs method overloading
+- Statically typed languages vs dynamically typed (aka c++ vs python)
+    - Python would use type checking and / or *args **kwargs.
+    - C++ would simply define the same method with different parameters.
+
 An overloaded declaration is a declaration that had been declared with the same name as a previously declared declaration in the same scope, except that both declarations have different arguments and obviously different definition (implementation).
 Function and operator overloading is available in both Python and C++. Some languages, like Java, do not allow overloading, however. Opponents of operator overloading claim that it can make code less readable, as they may look at something like a plus sign and not be sure what exactly the programmer chose to do with his addition method.  
 Source: \[[1](http://www.tutorialspoint.com/cplusplus/cpp_overloading.htm), [2](http://beust.com/weblog/2009/04/12/why-java-doesnt-need-operator-overloading-and-very-few-languages-do-really/)]
