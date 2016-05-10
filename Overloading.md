@@ -1,7 +1,7 @@
 Need to organize into:
 - Operator overloading vs method overloading
 - Statically typed languages vs dynamically typed (aka c++ vs python)
-    - Python would use type checking and / or *args **kwargs.
+    - Python would use type checking and / or \*args **kwargs.
     - C++ would simply define the same method with different parameters.
 
 An overloaded declaration is a declaration that had been declared with the same name as a previously declared declaration in the same scope, except that both declarations have different arguments and obviously different definition (implementation).
