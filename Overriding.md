@@ -69,7 +69,9 @@ The program will throw a compile time error since b's reference type Animal does
 - A subclass within the same package as the instance's super-class can override any super-class method that is not declared private or final.
 - A subclass in a different package can only override the non-final methods declared public or protected.
 - An overriding method can throw any unchecked exceptions, regardless of whether the overridden method throws exceptions or not. However the overriding method should not throw checked exceptions that are new or broader than the ones declared by the overridden method. The overriding method can throw narrower or fewer exceptions than the overridden method.
-- Constructors cannot be overridden
+- Constructors cannot be overridden     
+
+
 ## C++ Example
     #include <iostream>
     class TRectangle
