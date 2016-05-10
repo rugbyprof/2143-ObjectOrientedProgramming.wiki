@@ -120,6 +120,9 @@ The following statements will instantiate objects of type TRectangle and TBox, a
         // outputs: Length = 6.0; Width = 5.0; Height= 4.0
         static_cast<TRectangle&>(box).print();
     }
-In C++11, similar to Java, a method that is declared final in the super class cannot be overridden; also, a method can be declared override to make the compiler check that it overrides a method in the base class.
-    
-    
+In C++11, similar to Java, a method that is declared final in the super class cannot be overridden; also, a method can be declared override to make the compiler check that it overrides a method in the base class.   
+
+##Sources:   
+
+1. https://en.wikipedia.org/wiki/Method_overriding
+2. http://www.tutorialspoint.com//java/java_overriding.htm
