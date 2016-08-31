@@ -57,6 +57,8 @@
 #### [[Operator Overloading]]: 
 > The assignment of more than one function to a particular operator.
 
+#### [[Virtual Method]]:
+>A virtual method is one that the Abstract Base Class (ABC) says must exist in child classes, but doesn't necessarily actually implement. 
 
 ***
 ## Sources:
