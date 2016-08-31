@@ -13,6 +13,7 @@ An abstract class has at least one abstract method. An abstract method will not 
 
 
 ###Example:
+```python
     defining Abstract Base Classes (ABCs) is a metaclass
     class Foo:
     def __getitem__(self, index):
@@ -40,7 +41,7 @@ An abstract class has at least one abstract method. An abstract method will not 
         return NotImplemented
 
     MyIterable.register(Foo)
-
+```
 The ABC MyIterable defines the standard iterable method, __iter__(), as an abstract method. The implementation given here can still be called from subclasses. The get_iterator() method is also part of the MyIterable abstract base class, but it does not have to be overridden in non-abstract derived classes.
 
 The __subclasshook__() class method defined here says that any class that has an __iter__() method in its __dict__ (or in that of one of its base classes, accessed via the __mro__ list) is considered a MyIterable too.
