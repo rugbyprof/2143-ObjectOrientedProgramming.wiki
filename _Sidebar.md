@@ -20,6 +20,7 @@
 * [[Overriding]]
 * [[Primitive Data Type]]
 * [[Abstract Data Type]]
+* [[Metaclasses]]
 
 **Polymorphism**
 
