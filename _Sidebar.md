@@ -21,6 +21,7 @@
 * [[Primitive Data Type]]
 * [[Abstract Data Type]]
 * [[Metaclasses]]
+* [[Super]]
 
 **Polymorphism**
 
