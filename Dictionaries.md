@@ -2,32 +2,41 @@ Source: https://jeffknupp.com/blog/2015/08/30/python-dictionaries/
 
 # Dictionary
 
-## AKA
 
-"Associate Array", "Map", "Hash Map", "Unordered Map"
+**Also know as:** "Associate Array", "Map", "Hash Map", "Unordered Map"
 
-## Library
-
-_built-in_
-
-## Description
-
-Contains a series of key -> value mappings where the "key" is of any type that is _hashable_ (meaning it has both a `__eq__()` and a `__hash__()` method). The "value" may be of any type and value types need not be homogeneous.
+Contains a series of key -> value mappings where the "key" is of any type that is **_hashable_** (meaning it has both a `__eq__()` and a `__hash__()` method). The "value" may be of any type and value types need not be homogeneous (the same type).
 
 That means, for example, we can have a dictionary where some keys map to strings and others to ints. Probably not a great idea in practice, but there's nothing stopping you from doing it.
 
-### What Makes it Special
+
+
+| **KEY**| **VALUE** | 
+|---------|---------|
+| [Alabama](alabama.php) | Montgomery |
+| [Alaska](alaska.php) | Juneau | 
+| [Nebraska](nebraska.php) | Lincoln |
+| [Arizona](arizona.php) | Phoenix | 
+| [Nevada](nevada.php) | Carson City |
+| [Delaware](delaware.php) | Dover |
+| [Florida](florida.php) | Tallahassee | 
+| [Georgia](georgia.php) | Atlanta | 
+| [Hawaii](hawaii.php) | Honolulu | 
+|[Oklahoma](oklahoma.php) | Oklahoma City |
+| [Idaho](idaho.php) | Boise | 
+
+#### What Makes it Special
 
 The conceptual implementation is that of a hash table, so checks for existence are quite fast. That means we can determine if a specific `key` is present in the dictionary without needing to examine every element (which gets slower as the dictionary gets bigger). The Python interpreter can just go to the location `key` "should be" at (if it's in the dictionary) and see if `key` is actually there.
 
-## Construction
+### Construction
 
-### Literal
+#### Literal
 
 *   `{}`: pair of braces for empty dictionary
 *   `{1:2, 3:4}`: comma-separated list of the form `key: value` enclosed by braces
 
-    #### Constructor
+#### Constructor
 
 *   `dict(one=2, three=4)`: using `dict()` with _keyword arguments_ mapping keys to values (where `one` and `two` are valid identifiers)
 
@@ -35,31 +44,28 @@ The conceptual implementation is that of a hash table, so checks for existence a
 *   `dict(zip([1, 3], [2, 4]))`: using `dict()` with two iterables of equal length; the first contains a list of keys and the second contains their associated values.
 *   `dict({1:2, 3:4})`: using `dict()` with the literal form as an argument. This is silly. Why would you want this?
 
-## Mutability
+#### Mutability
 
 `mutable`
 
-## Ordering
+#### Ordering
 
 `undefined`
 
-## When to Use It
+#### When to Use It
 
 When describing what you want to do, if you use the word "map" (or "match"), chances are good you need a dictionary. Use whenever a mapping from a key to a value is required.
 
-## Example Usage
+#### Example Usage
 
-<div class="codehilite">
+```python
+state_capitals={
+    'New York': 'Albany',
+    'New Jersey': 'Trenton',
+    }
+```
 
-<pre><span class="n">state_capitals</span><span class="o">=</span><span class="p">{</span>
-    <span class="err">'</span><span class="n">New</span> <span class="n">York</span><span class="err">'</span><span class="o">:</span> <span class="err">'</span><span class="n">Albany</span><span class="err">'</span><span class="p">,</span>
-    <span class="err">'</span><span class="n">New</span> <span class="n">Jersey</span><span class="err">'</span><span class="o">:</span> <span class="err">'</span><span class="n">Trenton</span><span class="err">'</span><span class="p">,</span>
-    <span class="p">}</span>
-</pre>
-
-</div>
-
-"New York" is a _key_ and "Albany" is a _value_. This allows us to retrieve a state's capital if we have the state's name by doing `capital = state_capitals[state]`
+"New York" is a _key_ and "Albany" is a _value_. This allows us to retrieve a state's capital if we have the state's name by doing `capital=state_capitals[state]`
 
 ### How **Not** to Use It
 
@@ -69,113 +75,102 @@ _Remember, the great thing about dictionaries is we can find a value instantly, 
 
 All too often in beginner code I see the equivalent of the following (continuing the previous example):
 
-<div class="codehilite">
+```python
+state_im_looking_for = 'New Jersey'
+my_capital = ''
 
-<pre><span class="n">state_im_looking_for</span> <span class="o">=</span> <span class="err">'</span><span class="n">New</span> <span class="n">Jersey</span><span class="err">'</span>
-<span class="n">my_capital</span> <span class="o">=</span> <span class="err">''</span>
-
-<span class="k">for</span> <span class="n">state</span> <span class="n">in</span> <span class="n">state_capitals</span><span class="o">:</span>
-    <span class="k">if</span> <span class="n">state</span> <span class="o">==</span> <span class="n">state_im_looking_for</span><span class="o">:</span>
-        <span class="n">my_capital</span> <span class="o">=</span> <span class="n">state_capitals</span><span class="p">[</span><span class="n">state</span><span class="p">]</span>
-</pre>
-
-</div>
+for state in state_capitals:
+    if state == state_im_looking_for:
+        my_capital = state_capitals[state]
+```
 
 **Or like this:**
 
-<div class="codehilite">
+```python
+state_im_looking_for = 'New Jersey'
+my_capital = ''
 
-<pre><span class="n">state_im_looking_for</span> <span class="o">=</span> <span class="err">'</span><span class="n">New</span> <span class="n">Jersey</span><span class="err">'</span>
-<span class="n">my_capital</span> <span class="o">=</span> <span class="err">''</span>
-
-<span class="k">for</span> <span class="n">state</span><span class="p">,</span> <span class="n">capital</span> <span class="n">in</span> <span class="n">state_capitals</span><span class="p">.</span><span class="n">items</span><span class="p">()</span><span class="o">:</span>
-    <span class="k">if</span> <span class="n">state</span> <span class="o">==</span> <span class="n">state_im_looking_for</span><span class="o">:</span>
-        <span class="n">my_capital</span> <span class="o">=</span> <span class="n">capital</span>
-</pre>
-
-</div>
+for state, capital in state_capitals.items():
+    if state == state_im_looking_for:
+        my_capital = capital
+```
 
 ## Methods and Uses
 
 ### `d.clear()`
 
-Remove all entries in `d`
+>Remove all entries in `d`
 
 #### Returns
 
-N/A
+>N/A
 
 #### Raises
 
-N/A
+>N/A
 
 #### Examples
 
-Delete all items in a dictionary
+```python
+""" Delete all items in a dictionary """
 
-<div class="codehilite">
-
-<pre><span class="n">d</span><span class="p">.</span><span class="n">clear</span><span class="p">()</span>
-</pre>
-
-</div>
+d.clear()
+```
 
 ### `d.copy()`
 
-Make a _shallow_ copy of `d`. The dictionary returned by `d.copy()` will have the same references as `d`, not copies of the items.
+> Make a _shallow_ copy of `d`. The dictionary returned by `d.copy()` will have the same references as `d`, not copies of the items.
 
 #### Returns
 
-A new `dict`, representing a _shallow_ copy of `d`
+>A new `dict`, representing a _shallow_ copy of `d`
 
 #### Raises
 
-N/A
+>N/A
 
 #### Examples
 
-Create copy of a dictionary
+>Create copy of a dictionary
 
-<div class="codehilite">
-
-<pre><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="o">:</span> <span class="sc">'a'</span><span class="p">,</span> <span class="mi">2</span><span class="o">:</span> <span class="sc">'b'</span><span class="p">,</span> <span class="mi">3</span><span class="o">:</span> <span class="sc">'c'</span><span class="p">}</span>
-<span class="n">copied_dict</span> <span class="o">=</span> <span class="n">d</span><span class="p">.</span><span class="n">copy</span><span class="p">()</span>
-<span class="n">copied_dict</span> <span class="err">#</span> <span class="p">{</span><span class="mi">1</span><span class="o">:</span> <span class="sc">'a'</span><span class="p">,</span> <span class="mi">2</span><span class="o">:</span> <span class="sc">'b'</span><span class="p">,</span> <span class="mi">3</span><span class="o">:</span> <span class="sc">'c'</span><span class="p">}</span>
-<span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="sc">'z'</span>
-<span class="n">copied_dict</span> <span class="err">#</span> <span class="p">{</span><span class="mi">1</span><span class="o">:</span> <span class="sc">'a'</span><span class="p">,</span> <span class="mi">2</span><span class="o">:</span> <span class="sc">'b'</span><span class="p">,</span> <span class="mi">3</span><span class="o">:</span> <span class="sc">'c'</span><span class="p">}</span>
-</pre>
-
-</div>
+```python
+d = {1: 'a', 2: 'b', 3: 'c'}
+copied_dict = d.copy()
+copied_dict # {1: 'a', 2: 'b', 3: 'c'}
+d[1] = 'z'
+copied_dict # {1: 'a', 2: 'b', 3: 'c'}
+```
 
 ### `del k[d]`
 
-Used to remove a value from a dictionary
+>Used to remove a value from a dictionary
 
 #### Returns
 
-N/A
+>N/A
 
 #### Raises
 
-`KeyError` if key is not in dictionary
+>`KeyError` if key is not in dictionary
 
 #### Examples
 
-Delete entry with key 'hello'
 
-<div class="codehilite">
 
-<pre><span class="n">my_dictionary</span> <span class="o">=</span> <span class="p">{</span><span class="err">'</span><span class="n">hello</span><span class="err">'</span><span class="o">:</span> <span class="mi">1</span><span class="p">,</span> <span class="err">'</span><span class="n">goodbye</span><span class="err">'</span><span class="o">:</span> <span class="mi">2</span><span class="p">}</span>
-<span class="n">del</span> <span class="n">my_dictionary</span><span class="p">[</span><span class="err">'</span><span class="n">hello</span><span class="err">'</span><span class="p">]</span>
-<span class="n">print</span><span class="p">(</span><span class="n">my_dictionary</span><span class="p">)</span>
-<span class="cp"># {'goodbye': 2}</span>
-</pre>
+```python
+""" Delete entry with key 'hello' """
 
-</div>
+my_dictionary = {'hello': 1, 'goodbye': 2}
+del my_dictionary['hello']
+print(my_dictionary)
+# {'goodbye': 2}
+```
 
 ### `dict.fromkeys(seq[, value])`
 
-Create a new dictionary with the same keys as `seq`. If `value` is provided, each item's value is set to `value`. If `value` is not set, all item values are set to `None`
+>- Create a new dictionary with the same keys as `seq`. 
+>- If `value` is provided, each item's value is set to `value`. 
+>- If `value` is not set, all item values are set to `None`
 
 #### Returns
 
@@ -187,27 +182,24 @@ N/A
 
 #### Examples
 
-Create a dictionary from a list with all values initialized to 0
 
-<div class="codehilite">
+```python
+""" Create a dictionary from a list with all values initialized to 0 """
 
-<pre><span class="n">my_list</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
-<span class="n">my_dictionary</span> <span class="o">=</span> <span class="n">dict</span><span class="p">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">my_list</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-<span class="n">my_dictionary</span> <span class="err">#</span> <span class="p">{</span><span class="mi">1</span><span class="o">:</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">:</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="o">:</span> <span class="mi">0</span><span class="p">}</span>
-</pre>
+my_list = [1, 2, 3]
+my_dictionary = dict.fromkeys(my_list, 0)
+my_dictionary # {1: 0, 2: 0, 3: 0}
+```
 
-</div>
 
-Create a dictionary from a dictionary with all values automatically initialized to `None`
 
-<div class="codehilite">
+```python
+""" Create a dictionary from a dictionary with all values automatically initialized to `None` """
 
-<pre><span class="n">my_dictionary</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="o">:</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="o">:</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="o">:</span> <span class="mi">3</span><span class="p">}</span>
-<span class="n">new_dictionary</span> <span class="o">=</span> <span class="n">dict</span><span class="p">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">my_dictionary</span><span class="p">)</span>
-<span class="n">my_dictionary</span> <span class="err">#</span> <span class="p">{</span><span class="mi">1</span><span class="o">:</span> <span class="n">None</span><span class="p">,</span> <span class="mi">2</span><span class="o">:</span> <span class="n">None</span><span class="p">,</span> <span class="mi">3</span><span class="o">:</span> <span class="n">None</span><span class="p">}</span>
-</pre>
-
-</div>
+my_dictionary = {1: 1, 2: 2, 3: 3}
+new_dictionary = dict.fromkeys(my_dictionary)
+my_dictionary # {1: None, 2: None, 3: None}
+```
 
 ### `d.get(key[, default)`
 
@@ -215,116 +207,105 @@ Used to retrieve the value associated with key `key`. The value of `default` is 
 
 #### Returns
 
-Roughly equivalent to:
+>Roughly equivalent to:
 
-<div class="codehilite">
-
-<pre><span class="n">def</span> <span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="k">default</span><span class="o">=</span><span class="n">None</span><span class="p">)</span><span class="o">:</span>
-    <span class="k">if</span> <span class="n">key</span> <span class="n">in</span> <span class="n">d</span><span class="o">:</span>
-        <span class="k">return</span> <span class="n">d</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
-    <span class="nl">else:</span>
-        <span class="k">return</span> <span class="k">default</span>
-</pre>
-
-</div>
+```python
+def get(key, default=None):
+    if key in d:
+        return d[k]
+    else:
+        return default
+```
 
 #### Raises
 
-N/A
+>N/A
 
 #### Examples
 
-Get a key's value or `None` if the key isn't present
+```python
+""" Get a key's value or None if the key isn't present """
 
-<div class="codehilite">
-
-<pre><span class="p">{</span><span class="mi">1</span><span class="o">:</span> <span class="sc">'a'</span><span class="p">,</span> <span class="mi">2</span><span class="o">:</span> <span class="sc">'b'</span><span class="p">}.</span><span class="n">get</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-</pre>
-
-</div>
+{1: 'a', 2: 'b'}.get(3)
+```
 
 ### `k in d`
 
-Used to iterate over the keys, values, or both of the dictionary.
+>Used to iterate over the keys, values, or both of the dictionary.
 
 #### Returns
 
-N/A
+>N/A
 
 #### Raises
 
-N/A
+>N/A
 
 #### Examples
 
-Iterate over keys
+```python
+capitals = {
+    'Alabama':'Montgomery',
+    'Alaska':'Juneau',
+    'Nebraska':'Lincoln',
+    'Arizona':'Phoenix',
+    'Nevada':'Carson City'
+}
 
-<div class="codehilite">
+""" Iterate over keys """
 
-<pre><span class="k">for</span> <span class="n">key</span> <span class="n">in</span> <span class="n">my_dictionary</span><span class="o">:</span>
-</pre>
+for key in capitals:
+    print(key)
+    # prints Alabama \n Alaska \n Nebraska, ...
 
-</div>
+""" Iterate over (key, value) tuples """
 
-Iterate over `(key, value)` tuples
+for key, value in capitals.items():
+    print(key,value)
+    # prints Alabama,Montgomery \n Alaska,Juneau \n ...
 
-<div class="codehilite">
+""" Iterate over values """
 
-<pre><span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="n">in</span> <span class="n">my_dictionary</span><span class="p">.</span><span class="n">items</span><span class="p">()</span><span class="o">:</span>
-</pre>
+for value in capitals.values():
+    print(value)
+    # prints Montgomery \n Juneau \n ...
 
-</div>
+""" Check for existence of key """
 
-Iterate over values
-
-<div class="codehilite">
-
-<pre><span class="k">for</span> <span class="n">value</span> <span class="n">in</span> <span class="n">my_dictionary</span><span class="p">.</span><span class="n">values</span><span class="p">()</span><span class="o">:</span>
-</pre>
-
-</div>
-
-Check for existence
-
-<div class="codehilite">
-
-<pre><span class="n">haystack</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="cp"># ...</span>
-<span class="k">if</span> <span class="err">'</span><span class="n">needle</span><span class="err">'</span> <span class="n">in</span> <span class="n">haystack</span><span class="o">:</span>
-</pre>
-
-</div>
+if 'Nevada' in capitals:
+    print('the key Nevada exists')
+```
 
 ### `iter(d)`
 
-Used to iterate over the keys of `d`
+>Used to iterate over the keys of `d`
 
 #### Returns
 
-An `iterator` which iterates over the keys of `d`
+>An `iterator` which iterates over the keys of `d`
 
 #### Raises
 
-`StopIteration` when `d` has no more keys
+>`StopIteration` when `d` has no more keys
 
 #### Examples
 
 Iterate over keys
 
-<div class="codehilite">
+```python
+""" Iterate over keys """
 
-<pre><span class="k">for</span> <span class="n">key</span> <span class="n">in</span> <span class="n">my_dictionary</span><span class="o">:</span>
-</pre>
-
-</div>
+for key in my_dictionary:
+    #do something with key
+```
 
 ### `d[key]`
 
-Used to access the value corresponding to the key `key` in `d`.
+>Used to access the value corresponding to the key `key` in `d`.
 
 #### Returns
 
-Value associated with the key (heterogeneous)
+>Value associated with the key (heterogeneous)
 
 #### Raises
 
@@ -332,279 +313,304 @@ Value associated with the key (heterogeneous)
 
 #### Examples
 
-<div class="codehilite">
+```python
+capitals = {
+    'Alabama':'Montgomery',
+    'Alaska':'Juneau',
+    'Nebraska':'Lincoln',
+    'Arizona':'Phoenix',
+    'Nevada':'Carson City'
+}
+capt = capitals['Alaska']`
+print(capt)
+# prints 'Juneau'
+```
 
-<pre><span class="n">capitals</span> <span class="o">=</span> <span class="p">{</span><span class="err">'</span><span class="n">New</span> <span class="n">York</span><span class="err">'</span><span class="o">:</span> <span class="err">'</span><span class="n">Albany</span><span class="err">'</span><span class="p">}</span><span class="err">`</span>
-<span class="n">capital_of_ny</span> <span class="o">=</span> <span class="n">capitals</span><span class="p">[</span><span class="err">'</span><span class="n">New</span> <span class="n">York</span><span class="err">'</span><span class="p">]</span><span class="err">`</span>
-<span class="n">print</span> <span class="n">capital_of_ny</span><span class="err">`</span>
-<span class="err">'</span><span class="n">Albany</span><span class="err">'</span>
-</pre>
-
-</div>
 
 ### `len(d)`
 
-Used to determine the number of entries in a dictionary
+>Used to determine the number of entries in a dictionary
 
 #### Returns
 
-Length of dictionary `d`
+>Length of dictionary `d`
 
 #### Raises
 
-N/A
+>N/A
 
 #### Examples
 
-<div class="codehilite">
+```python
+capitals = {
+    'Alabama':'Montgomery',
+    'Alaska':'Juneau',
+    'Nebraska':'Lincoln',
+    'Arizona':'Phoenix',
+    'Nevada':'Carson City'
+}
 
-<pre><span class="n">print</span> <span class="err">'</span><span class="n">dictionary</span> <span class="n">has</span> <span class="p">{}</span> <span class="n">entries</span><span class="err">'</span><span class="p">.</span><span class="n">format</span><span class="p">(</span><span class="n">len</span><span class="p">(</span><span class="n">d</span><span class="p">))</span>
-</pre>
-
-</div>
+print ('dictionary has {} entries'.format(len(capitals)))
+# prints: dictionary has 5 entries
+```
 
 ### `k not in d`
 
-Used for negative existence check. Equivalent to `not key in value`
+>Used for negative existence check. Equivalent to `not key in value`
 
 #### Returns
 
-`True` if `key` is not in `value`, `False` otherwise
+>`True` if `key` is not in `value`, `False` otherwise
 
 #### Raises
 
-N/A
+>N/A
 
 #### Examples
 
 Check for negative existence
 
-<div class="codehilite">
+```python
+capitals = {
+    'Alabama':'Montgomery',
+    'Alaska':'Juneau',
+    'Nevada':'Carson City'
+}
 
-<pre><span class="n">haystack</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="cp"># ...</span>
-<span class="k">if</span> <span class="err">'</span><span class="n">needle</span><span class="err">'</span> <span class="n">not</span> <span class="n">in</span> <span class="n">haystack</span><span class="o">:</span>
-</pre>
 
-</div>
+if 'Oklahoma' not in capitals:
+    print('does not exist')
+
+```
+
 
 ### `d.keys()`
 
-Iterate over the keys in a dictionary
+>Iterate over the keys in a dictionary
 
 #### Returns
 
-An iterable over all of the _keys_ in `d` (in an unspecified order)
+>An iterable over all of the _keys_ in `d` (in an unspecified order)
 
 #### Raises
 
-`StopIteration` when `d` has no more keys
+>`StopIteration` when `d` has no more keys
 
 #### Examples
 
 Iterate over keys:
 
-<div class="codehilite">
+```python
 
-<pre><span class="k">for</span> <span class="n">key</span> <span class="n">in</span> <span class="n">d</span><span class="p">.</span><span class="n">keys</span><span class="p">()</span><span class="o">:</span>
-</pre>
+capitals = {
+    'Alabama':'Montgomery',
+    'Alaska':'Juneau',
+    'Nevada':'Carson City'
+}
 
-</div>
+""" Iterate over keys """
+
+for key in capitals.keys():
+    print(key)
+    # prints Alabama \n Alaska \n Nebraska, ...
+
+```
+
 
 ### `d.values()`
 
-Iterate over the values in a dictionary
+>Iterate over the values in a dictionary
 
 #### Returns
 
-An iterable over all of the _values_ in `d` (in an unspecified order)
+>An iterable over all of the _values_ in `d` (in an unspecified order)
 
 #### Raises
 
-`StopIteration` when `d` has no more values
+>`StopIteration` when `d` has no more values
 
 #### Examples
 
 Iterate over values:
 
-<div class="codehilite">
+```python
+capitals = {
+    'Alabama':'Montgomery',
+    'Alaska':'Juneau',
+    'Nebraska':'Lincoln',
+    'Arizona':'Phoenix',
+    'Nevada':'Carson City'
+}
 
-<pre><span class="k">for</span> <span class="n">value</span> <span class="n">in</span> <span class="n">d</span><span class="p">.</span><span class="n">values</span><span class="p">()</span><span class="o">:</span>
-</pre>
+""" Iterate over values """
 
-</div>
+for val in capitals.values():
+    print(val)
+    # prints Montgomery \n Juneau \n Lincoln, ...
+
+```
+
 
 ### `d.items()`
 
-Iterate over the elements ((key, value) pairs) in a dictionary
+>Iterate over the elements ((key, value) pairs) in a dictionary
 
 #### Returns
 
-An iterable over all of the (key, value) pairs in `d` (in an unspecified order). Each (key, value) pairs is represented as a `tuple`.
+>An iterable over all of the (key, value) pairs in `d` (in an unspecified order). Each (key, value) pairs is represented as a `tuple`.
 
 #### Raises
 
-`StopIteration` when `d` has no more elements
+>`StopIteration` when `d` has no more elements
 
 #### Examples
 
-Iterate over items:
+```python
+capitals = {
+    'Alabama':'Montgomery',
+    'Alaska':'Juneau',
+    'Nebraska':'Lincoln'
+}
 
-<div class="codehilite">
+""" Iterate over items: """
 
-<pre><span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="n">in</span> <span class="n">d</span><span class="p">.</span><span class="n">items</span><span class="p">()</span><span class="o">:</span>
-</pre>
+for key, value in capitals.items():
+    print(key,value)
 
-</div>
+# Note that, in the example, we can use multiple assignment to assign key 
+# to the key and value to the value of each item directly in the for loop.
+```
 
 Note that, in the example, we can use multiple assignment to assign `key` to the key and `value` to the value of each item directly in the `for` loop.
 
 ### `d.pop(key[, default])`
 
-Used to remove an item from a dictionary and return its associated value
+>Used to remove an item from a dictionary and return its associated value
 
 #### Returns
 
-`d[key]` if `key` is in `d`. If `key` is not in `d` but `default` is specified, the `default` value is returned instead.
+>`d[key]` if `key` is in `d`. If `key` is not in `d` but `default` is specified, the `default` value is returned instead.
 
 #### Raises
 
-`KeyError` if `key` is not in dictionary and no `default` is specified
+>`KeyError` if `key` is not in dictionary and no `default` is specified
 
 #### Examples
 
-Delete entry with key 'hello' and print its value
+```python
+""" Delete entry with key 'hello' and print its value """
 
-<div class="codehilite">
+my_dictionary = {'hello': 1, 'goodbye': 2}
 
-<pre><span class="n">my_dictionary</span> <span class="o">=</span> <span class="p">{</span><span class="err">'</span><span class="n">hello</span><span class="err">'</span><span class="o">:</span> <span class="mi">1</span><span class="p">,</span> <span class="err">'</span><span class="n">goodbye</span><span class="err">'</span><span class="o">:</span> <span class="mi">2</span><span class="p">}</span>
-<span class="n">hello_value</span> <span class="o">=</span> <span class="n">my_dictionary</span><span class="p">.</span><span class="n">pop</span><span class="p">(</span><span class="err">'</span><span class="n">hello</span><span class="err">'</span><span class="p">)</span>
-<span class="n">print</span><span class="p">(</span><span class="n">hello_value</span><span class="p">)</span>
-<span class="cp"># 1</span>
-<span class="n">print</span><span class="p">(</span><span class="n">my_dictionary</span><span class="p">)</span>
-<span class="cp"># {'goodbye': 2}</span>
-</pre>
+hello_value = my_dictionary.pop('hello')
 
-</div>
+print(hello_value)
+# prints: 1
 
-With `default` specified
+print(my_dictionary)
+# prints: {'goodbye': 2}
 
-<div class="codehilite">
+""" With default specified """
 
-<pre><span class="n">my_dictionary</span> <span class="o">=</span> <span class="p">{</span><span class="err">'</span><span class="n">hello</span><span class="err">'</span><span class="o">:</span> <span class="mi">1</span><span class="p">,</span> <span class="err">'</span><span class="n">goodbye</span><span class="err">'</span><span class="o">:</span> <span class="mi">2</span><span class="p">}</span>
-<span class="n">foo_value</span> <span class="o">=</span> <span class="n">my_dictionary</span><span class="p">.</span><span class="n">pop</span><span class="p">(</span><span class="err">'</span><span class="n">foo</span><span class="err">'</span><span class="p">,</span> <span class="n">None</span><span class="p">)</span>
-<span class="n">print</span><span class="p">(</span><span class="n">foo_value</span><span class="p">)</span>
-<span class="cp"># None</span>
-<span class="n">print</span><span class="p">(</span><span class="n">my_dictionary</span><span class="p">)</span>
-<span class="cp"># {'goodbye': 2}</span>
-</pre>
+my_dictionary = {'hello': 1, 'goodbye': 2}
 
-</div>
+foo_value = my_dictionary.pop('foo', None)
 
-With no `default` specified
+print(foo_value)
+# prints: None
 
-<div class="codehilite">
+print(my_dictionary)
+# prints: {'goodbye': 2}
 
-<pre><span class="n">my_dictionary</span> <span class="o">=</span> <span class="p">{</span><span class="err">'</span><span class="n">hello</span><span class="err">'</span><span class="o">:</span> <span class="mi">1</span><span class="p">,</span> <span class="err">'</span><span class="n">goodbye</span><span class="err">'</span><span class="o">:</span> <span class="mi">2</span><span class="p">}</span>
-<span class="n">foo_value</span> <span class="o">=</span> <span class="n">my_dictionary</span><span class="p">.</span><span class="n">pop</span><span class="p">(</span><span class="err">'</span><span class="n">foo</span><span class="err">'</span><span class="p">)</span>
-<span class="cp"># KeyError: 'foo'</span>
-</pre>
+""" With no default specified """
 
-</div>
+my_dictionary = {'hello': 1, 'goodbye': 2}
+
+foo_value = my_dictionary.pop('foo')
+#prints: KeyError: 'foo'
+```
 
 ### `d.popitem()`
 
-Pop (i.e. delete and return) a random element from the dictionary
+>Pop (i.e. delete and return) a random element from the dictionary
 
 #### Returns
 
-A `(key, value)` tuple if `d` is not empty.
+>A `(key, value)` tuple if `d` is not empty.
 
 #### Raises
 
-`KeyError` if `d` is empty. I personally think that's a stupid exception to raise since no key was ever specified, but, hey, I didn't write the language.
+>`KeyError` if `d` is empty. I personally think that's a stupid exception to raise since no key was ever specified, but, hey, I didn't write the language.
 
 #### Examples
 
 Destructively iterate over values:
 
-<div class="codehilite">
+```python
+""" Destructively iterate over values: """
 
-<pre><span class="k">try</span><span class="o">:</span>
-    <span class="n">key</span><span class="o">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="na">popitem</span><span class="o">():</span>
-    <span class="n">print</span> <span class="s1">'Got {}: {}'</span><span class="o">.</span><span class="na">format</span><span class="o">(</span><span class="n">key</span><span class="o">,</span> <span class="n">value</span><span class="o">)</span>
-<span class="n">except</span> <span class="n">KeyError</span><span class="o">:</span>
-    <span class="n">print</span> <span class="s1">'Done'</span>
-</pre>
-
-</div>
+try:
+    key, value = d.popitem():
+    print 'Got {}: {}'.format(key, value)
+except KeyError:
+    print 'Done'
+```
 
 ### `d.setdefault(key[, default])`
 
-Get a `key` from the dictionary or, if it's not there, insert it with a default value and return that. `default`, erm, defaults to `None`
+>Get a `key` from the dictionary or, if it's not there, insert it with a default value and return that. `default`, erm, defaults to `None`
 
 #### Returns
 
-`d[key]` if `key` is in `d`.
-
-If not, do `d[key] = default` and _then_ return `d[key]` (which will always return `default`).
+>`d[key]` if `key` is in `d`.<br>
+>If not, do `d[key] = default` and _then_ return `d[key]` (which will always return `default`).
 
 #### Raises
 
-N/A
+>N/A
 
 #### Examples
 
-Count the number of times each word is seen in a file:
+```python
+""" Count the number of times each word is seen in a file: """
 
-<div class="codehilite">
+words = {}
 
-<pre><span class="n">words</span> <span class="o">=</span> <span class="p">{}</span>
+for word in file:
+    occurrences = words.setdefault(word, 0)
+    words[word] = occurrences + 1
+```
 
-<span class="k">for</span> <span class="n">word</span> <span class="n">in</span> <span class="n">file</span><span class="o">:</span>
-    <span class="n">occurrences</span> <span class="o">=</span> <span class="n">words</span><span class="p">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="n">words</span><span class="p">[</span><span class="n">word</span><span class="p">]</span> <span class="o">=</span> <span class="n">occurrences</span> <span class="o">+</span> <span class="mi">1</span>
-</pre>
-
-</div>
 
 ### `d.update(other)`
 
-Update a dictionary with the keys and values in `other`, overwriting existing keys and values if there is any overlap.
+>Update a dictionary with the keys and values in `other`, overwriting existing keys and values if there is any overlap.
 
 #### Returns
 
-`None`
+>`None`
 
 #### Raises
 
-N/A
+>N/A
 
 #### Examples
 
-Merge two dictionaries:
+```python
+""" Merge two dictionaries: """
 
-<div class="codehilite">
+first = {'a': 1}
+second = {'b': 2}
+first.update(second)
+print first
+# {'a': 1, 'b': 2}
+print second
+# {'b': 2}
 
-<pre><span class="n">first</span> <span class="o">=</span> <span class="p">{</span><span class="sc">'a'</span><span class="o">:</span> <span class="mi">1</span><span class="p">}</span>
-<span class="n">second</span> <span class="o">=</span> <span class="p">{</span><span class="sc">'b'</span><span class="o">:</span> <span class="mi">2</span><span class="p">}</span>
-<span class="n">first</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="n">second</span><span class="p">)</span>
-<span class="n">print</span> <span class="n">first</span>
-<span class="cp"># {'a': 1, 'b': 2}</span>
-<span class="n">print</span> <span class="n">second</span>
-<span class="cp"># {'b': 2}</span>
-</pre>
+""" Using keyword arguments for other:"""
 
-</div>
-
-Using keyword arguments for `other`:
-
-<div class="codehilite">
-
-<pre><span class="n">first</span> <span class="o">=</span> <span class="p">{</span><span class="sc">'a'</span><span class="o">:</span> <span class="mi">1</span><span class="p">}</span>
-<span class="n">first</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="n">b</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
-<span class="n">print</span> <span class="n">first</span>
-<span class="cp"># {'a': 1, 'c': 3, 'b': 2}</span>
-</pre>
-
-</div>
+first = {'a': 1}
+first.update(b=2, c=3)
+print first
+# {'a': 1, 'c': 3, 'b': 2}
+```
