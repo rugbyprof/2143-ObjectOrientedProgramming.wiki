@@ -1,3 +1,7 @@
+**Python**
+* [[Dictionaries]]
+* [[Lists]]
+
 **OOP**
 * [[Home]]
 
