@@ -45,7 +45,7 @@
 #### [[Method]]: 
 > A special kind of function that is defined in a class definition.
 
-### [[Multiple Inheritance]]:
+#### [[Multiple Inheritance]]:
 >  Is a feature of some object-oriented computer programming languages in which an object or class can inherit characteristics and features from more than one parent object or parent class. It is distinct from single inheritance, where an object or class may only inherit from one particular object or class.
 
 #### [[Mutable]]:
